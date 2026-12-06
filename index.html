@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-scheme="dark" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kagaku Note</title>
+<meta name="description" content="A notebook of the Rules of Nature — chemistry, molecular biology, biotechnology, materials, quantum technology and forensic science, BSc to MSc. Offline.">
+<meta name="theme-color" content="#0b0a0c">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kagaku">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('kn.v1') || '{}').settings || {};
+      var r = document.documentElement, cs = s.colorScheme || 'dark';
+      r.dataset.scheme = cs;
+      r.dataset.mode = cs === 'dark' || (cs === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    } catch (e) { /* defaults */ }
+  })();
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <main id="view" class="view" tabindex="-1" aria-live="polite">
+      <div class="boot"><div class="boot-title">Kagaku Note</div><p class="boot-text">The notebook opens …</p></div>
+    </main>
+    <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
+  </div>
+  <div id="symbar" class="umlautbar symbar" role="toolbar" aria-label="Symbols" hidden></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+  <noscript>Kagaku Note needs JavaScript.</noscript>
+</body>
+</html>
